@@ -1,12 +1,14 @@
+import React from 'react';
+
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] bg-white">
-      <h2 className="text-3xl font-semibold text-blue-600 mb-4 tracking-tight">
-        Welcome to Online Shopping!
-      </h2>
-      <p className="text-gray-600 text-lg max-w-xl text-center">
-        Discover, shop, and enjoy the best deals on your favorite products.<br />
-        <span className="text-blue-500 font-medium"> Sign up </span> or <span className="text-blue-500 font-medium">Log in</span> to get started!
+    <div className="p-8 max-w-4xl mx-auto">
+      <h1 className="text-4xl font-bold mb-4 text-pink-600">OnlineRetail</h1>
+      <p className="text-lg text-gray-700 mb-4">
+        Welcome to OnlineRetail, your one-stop shop for the latest fashion and accessories.
+      </p>
+      <p className="text-lg text-gray-700">
+        We are committed to providing you with the best products at unbeatable prices. Explore our wide range of categories and enjoy a seamless shopping experience.
       </p>
     </div>
   );
