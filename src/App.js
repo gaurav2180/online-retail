@@ -65,10 +65,10 @@ function App() {
           <Route path="/orders" element={<Orders />} />
           <Route path="/products/:category?/:subcategory?" element={<Products />} />
           <Route path="/admin/dashboard" element={
-          <ProtectedRoute>
-            <AdminDashboard />
-          </ProtectedRoute>
-        } />
+            <ProtectedRoute>
+              <AdminDashboard />
+            </ProtectedRoute>
+          } />
         </Route>
       </Routes>
     </BrowserRouter>
