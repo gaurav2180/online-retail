@@ -12,9 +12,12 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
-import {Cart} from './pages/Cart'
-import {Orders} from './pages/Orders'
+import { Cart } from './pages/Cart'
+import { Orders } from './pages/Orders'
 import ProtectedRoute from './components/ProtectedRoute'
+import ProtectedAdminRoute from './components/ProtectedAdminRoute';
+import AdminLogin from './pages/admin/AdminLogin';
+import { Dashboard } from './pages/admin/Dashboard';
 
 function MainLayout() {
   return (
@@ -58,6 +61,15 @@ function App() {
         {/* Route for login & register (open) */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedAdminRoute>
+              <Dashboard />
+            </ProtectedAdminRoute>
+          }
+        />
         {/* Main layout with navbar/sidebar */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
@@ -70,6 +82,7 @@ function App() {
           <Route path="/orders" element={
             <Orders />
           } />
+
         </Route>
       </Routes>
     </BrowserRouter>
