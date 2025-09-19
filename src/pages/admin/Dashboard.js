@@ -1,7 +1,8 @@
-import React from 'react'
+import React from 'react';
+import AdminDashboard from '../admindashboard';
 
 export const Dashboard = () => {
   return (
-    <div>Dashboard</div>
-  )
-}
+    <AdminDashboard />
+  );
+};

@@ -17,14 +17,20 @@ import { Cart } from './pages/Cart';
 import { Orders } from './pages/Orders';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboard from './pages/admindashboard';
+import AdminLogin from './pages/admin/AdminLogin';
+import {Dashboard} from './pages/admin/Dashboard';
+import Footer from './components/Footer';
+import AuthPage from './pages/AuthPage';
+import ProductDetail from './pages/ProductDetail';
 
 function MainLayout() {
   return (
     <div style={{ display: 'flex' }}>
-      <Sidebar />
+      {/* <Sidebar /> */}
       <div style={{ flex: 1 }}>
         <Navbar />
         <Outlet />
+        <Footer />
       </div>
     </div>
   );
@@ -54,8 +60,14 @@ function App() {
     <BrowserRouter>
       {openModal && <AuthModal onClose={() => setOpenModal(false)} />}
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<AuthPage />} />
+        <Route path="/register" element={<AuthPage />} />
+        <Route path="/admin" element={
+          <AdminLogin />
+        } />
+        <Route path="/admin/dashboard" element={
+          <Dashboard />
+        } />
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
@@ -63,6 +75,7 @@ function App() {
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/products/:category?/:subcategory?" element={<Products />} />
           <Route path="/admin/dashboard" element={
             <ProtectedRoute>

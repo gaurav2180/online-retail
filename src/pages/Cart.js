@@ -7,6 +7,36 @@ export const Cart = () => {
       <div className="text-center text-gray-500 tracking-wide py-8">
         No Products are Added.
       </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
+      <div className="text-center text-gray-500 tracking-wide py-8">
+        No Products are Added.
+      </div>
     </div>
   )
 }
