@@ -6,7 +6,6 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import AuthModal from './components/AuthModal';
 import { fetchProfile } from './features/auth/authSlice';
-
 import Products from './pages/Products';
 import CategoriesLanding from './pages/CategoriesLanding';
 import Home from './pages/Home';
@@ -18,10 +17,14 @@ import { Orders } from './pages/Orders';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboard from './pages/admindashboard';
 import AdminLogin from './pages/admin/AdminLogin';
-import {Dashboard} from './pages/admin/Dashboard';
+import { Dashboard } from './pages/admin/Dashboard';
 import Footer from './components/Footer';
 import AuthPage from './pages/AuthPage';
 import ProductDetail from './pages/ProductDetail';
+import PlaceOrder from './pages/PlaceOrder';
+import OrderDetail from './pages/OrderDetail';
+import { WishlistProvider } from "./features/wishlist/WishlistContext";
+import WishlistPage from './pages/WishlistPage';
 
 function MainLayout() {
   return (
@@ -35,17 +38,14 @@ function MainLayout() {
     </div>
   );
 }
-
 function App() {
   const [openModal, setOpenModal] = useState(false);
   const [modalShown, setModalShown] = useState(false);
   const token = useSelector((state) => state.auth.token);
   const dispatch = useDispatch();
-
   useEffect(() => {
     if (token) dispatch(fetchProfile());
   }, [token, dispatch]);
-
   useEffect(() => {
     if (!token && !modalShown) {
       const timer = setTimeout(() => {
@@ -55,19 +55,14 @@ function App() {
       return () => clearTimeout(timer);
     }
   }, [token, modalShown]);
-
   return (
     <BrowserRouter>
       {openModal && <AuthModal onClose={() => setOpenModal(false)} />}
       <Routes>
         <Route path="/login" element={<AuthPage />} />
         <Route path="/register" element={<AuthPage />} />
-        <Route path="/admin" element={
-          <AdminLogin />
-        } />
-        <Route path="/admin/dashboard" element={
-          <Dashboard />
-        } />
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<Dashboard />} />
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
@@ -75,8 +70,11 @@ function App() {
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/wishlist" element={<WishlistPage />} />  {/* <-- Route for wishlist */}
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/orders/:orderId" element={<OrderDetail />} />
           <Route path="/products/:category?/:subcategory?" element={<Products />} />
+          <Route path="/place-order" element={<PlaceOrder />} /> 
           <Route path="/admin/dashboard" element={
             <ProtectedRoute>
               <AdminDashboard />
@@ -87,11 +85,12 @@ function App() {
     </BrowserRouter>
   );
 }
-
 export default function RootApp() {
   return (
-    <Provider store={store}>
-      <App />
-    </Provider>
-  );
+    <WishlistProvider>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </WishlistProvider>
+  ); 
 }

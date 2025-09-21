@@ -8,6 +8,49 @@ const getAuthHeaders = (getState) => {
   return { Authorization: `Bearer ${token}` };
 };
 
+export async function getProductById(productId) {
+  const categories = ["women", "men", "kids"];
+  for (let category of categories) {
+    try {
+      const res = await axios.get(`${API_URL}/${category}/${productId}`);
+      if (res.data && res.status === 200) {
+        // Optionally add the category for display
+        return { ...res.data, category };
+      }
+    } catch (e) {
+      // continue
+    }
+  }
+  return null;
+}
+export async function fetchAllProducts() {
+  // Fetch all 3 categories in parallel
+  const [women, men, kids] = await Promise.all([
+    axios.get(`${API_URL}/women`).then(res => res.data).catch(() => []),
+    axios.get(`${API_URL}/men`).then(res => res.data).catch(() => []),
+    axios.get(`${API_URL}/kids`).then(res => res.data).catch(() => [])
+  ]);
+
+  // Normalize ID as 'id' for all and add 'category' key
+  return [
+    ...women.map(p => ({
+      ...p,
+      id: p.id || p.productId,     // compatible with both id and productId
+      category: "Women"
+    })),
+    ...men.map(p => ({
+      ...p,
+      id: p.id || p.productId,
+      category: "Men"
+    })),
+    ...kids.map(p => ({
+      ...p,
+      id: p.id || p.productId,
+      category: "Kids"
+    })),
+  ];
+}
+
 // Women Products
 export const fetchWomenProducts = async (_, { getState }) => {
   const res = await axios.get(`${API_URL}/women`, { headers: getAuthHeaders(getState) });

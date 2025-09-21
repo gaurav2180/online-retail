@@ -8,17 +8,17 @@ const BANNER_CASHBACK = "https://rukminim2.flixcart.com/flap/3376/560/image/d610
 const SPONSORS = [
   {
     name: "U.S. Polo Assn.",
-    src: "https://upload.wikimedia.org/wikipedia/commons/b/b9/U_S_Polo_Assn_logo.png",
+    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI6qYvP_sMduJClrOs1170hwuUjH9LLn0iWA&s",
     href: "#",
   },
   {
     name: "PUMA",
-    src: "https://www.puma.com/static/puma_theme/images/logo-puma-black.png",
+    src: "https://fabrikbrands.com/wp-content/uploads/Puma-Logo-1-1155x770.png",
     href: "#",
   },
   {
     name: "JACK & JONES",
-    src: "https://upload.wikimedia.org/wikipedia/commons/1/19/Logo_Jack_%26_Jones.png",
+    src: "https://www.ecogents.com/cdn/shop/collections/4419ad3ce54546cc68326406e523890b.jpg?v=1650198404",
     href: "#",
   },
 ];
@@ -27,32 +27,32 @@ const CATEGORY_LIST = [
   {
     name: "Ethnic Wear",
     offer: "50-80% OFF",
-    img: "https://tse4.mm.bing.net/th/id/OIP.N0pfMh0072Ndg_MTbiN18QHaJ4?w=184&h=245&c=7&r=0&o=7&pid=1.7&rm=3",
+    img: "https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/21334304/2023/10/4/10d96212-4d28-447f-8ab7-cd15b91e503f1696406650695-anayna-Red-Floral-Ethnic-A-Line-Cotton-Midi-Ethnic-Dress-764-6.jpg",
   },
   {
     name: "Casual Wear",
     offer: "40-80% OFF",
-    img: "https://tse4.mm.bing.net/th/id/OIP.r6YPp5OnSL1BbbSL3ByeDwHaJl?w=184&h=300&c=7&r=0&o=7&pid=1.7&rm=3",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5bUddq93hRLYolhYnCAvB9FPT10NyUaqvLg&s",
   },
   {
     name: "Men's Activewear",
     offer: "30-70% OFF",
-    img: "https://assets.myntassets.com/assets/images/16645516/2022/1/4/cc934e83-https://tse1.mm.bing.net/th/id/OIP.59znFcBFr8iQPT-4DXyuqgHaO2?w=174&h=350&c=7&r=0&o=7&pid=1.7&rm=3-405c-ba07-6accc5e8a18b1641282074234-Roadster-Men-Grey-Printed-V-Neck-T-shirt-2141641282073992-4.jpg",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuN_Ahv1gg50MpXwp1z5R7fx0UbaKeQxNaYg&s",
   },
   {
     name: "Women's Activewear",
     offer: "30-70% OFF",
-    img: "https://assets.myntassets.com/assets/images/25096384/2023/9/18/86aeb2df-00fd-4e81-b7d9-c6f0faee56bc1695036698637WomensActivewear1.jpg",
+    img: "https://media.boohoo.com/i/boohoo/gzz36273_blue_xl?w=900&qlt=default&fmt.jp2.qlt=70&fmt=auto&sm=fit",
   },
   {
     name: "Western Wear",
     offer: "40-80% OFF",
-    img: "https://assets.myntassets.com/v1/assets/images/22891670/2023/7/10/f96da946-20e1-498c-b078-ef0a9dbdff461688984878272-KETCH-Women-pink-Solid-A-Line-Dress-9061688984877738-1.jpg",
+    img: "https://images.jdmagicbox.com/quickquotes/images_main/women-snowflake-western-dress-white-l-2224666203-bfdm0qgt.jpg",
   },
   {
-    name: "Sportswear",
+    name: "Formal wear",
     offer: "30-80% OFF",
-    img: "https://assets.myntassets.com/v1/assets/images/23485184/2023/7/10/648ba1f9-ba73-4582-bffa-0886e071f7031688981849582-ADIDAS-Men-Black-Brand-Logo-Printed-Round-Neck-Sports-T-shirt-2.jpg",
+    img: "https://cdn.shopify.com/s/files/1/0705/6071/0947/files/Suits_Tuxedos.png?v=1739215827",
   },
 ];
 
@@ -62,40 +62,46 @@ export default function Home() {
       {/* Top Banner */}
       <div className="max-w-7xl mx-auto px-2">
         <img
-          src={BANNER_MAIN}
+          src="https://img.freepik.com/premium-vector/flat-design-fashion-trends-facebook-cover-template_23-2149938103.jpg"
           alt="Big Festival Banner"
           className="rounded-lg w-full h-auto object-cover shadow-lg"
         />
       </div>
 
       {/* For Him & For Her Call-to-action */}
-      <div className="max-w-7xl mx-auto px-2 flex flex-col md:flex-row justify-between items-center py-6 gap-8">
-        <div className="flex-1 flex flex-col items-center">
-          <img
-            src="https://assets.myntassets.com/w_480,h_640,q_90,fl_progressive,pg_1/assets/images/11644568/2020/6/2/3b6819fe-1d7a-4b46-8f01-09f573a4c12d1591100720896-HERENOW-Men-Shirts-7471591100719178-3.jpg"
-            alt="For Him"
-            className="h-44 w-auto rounded-xl border-4 border-yellow-400 shadow-lg mb-2"
-          />
-          <button className="bg-yellow-400 text-gray-900 px-5 py-1 rounded-full font-semibold shadow hover:bg-pink-300 transition">
-            For Him
-          </button>
-        </div>
-        <div className="flex-1 flex flex-col items-center">
-          <img
-            src="https://assets.myntassets.com/w_480,h_640,q_90,fl_progressive,pg_1/assets/images/14346708/2022/2/10/493ab7e5-725b-4dc7-8238-7773e00c59b31644475722879-Sangria-Women-Pink-Floral-Ethnic-Printed-Kurti-3931644475722418-2.jpg"
-            alt="For Her"
-            className="h-44 w-auto rounded-xl border-4 border-pink-300 shadow-lg mb-2"
-          />
-          <button className="bg-pink-400 text-white px-5 py-1 rounded-full font-semibold shadow hover:bg-yellow-400 transition">
-            For Her
-          </button>
+      <div className="w-full bg-blue-50 py-12">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-8 items-stretch">
+          {/* For Him */}
+          <div className="flex-1 flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden items-center p-8 min-h-[340px]">
+            <img
+              src="https://t4.ftcdn.net/jpg/02/66/27/27/360_F_266272736_JqAyqk4q5GEM6M6kiX2s1UT0h63iw4q5.jpg"
+              alt="For Him"
+              className="h-52 w-auto object-cover rounded-xl shadow mb-4"
+              style={{ maxWidth: 1022 }}
+            />
+            <button className="mt-auto bg-yellow-400 text-gray-900 px-8 py-2 text-lg rounded-full font-bold shadow hover:bg-pink-300 hover:text-pink-900 transition">
+              For Him
+            </button>
+          </div>
+          {/* For Her */}
+          <div className="flex-1 flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden items-center p-8 min-h-[340px]">
+            <img
+              src="https://www.themodelskit.co.uk/wp-content/uploads/2021/12/shutterstock_1855048690.jpg"
+              alt="For Her"
+              className="h-52 w-auto object-cover rounded-xl shadow mb-4"
+              style={{ maxWidth: 288 }}
+            />
+            <button className="mt-auto bg-pink-400 text-white px-8 py-2 text-lg rounded-full font-bold shadow hover:bg-yellow-400 hover:text-gray-900 transition">
+              For Her
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Flash Offer Banner & Sponsors */}
       <div className="max-w-7xl mx-auto px-2 py-2">
         <img
-          src={BANNER_OFFER}
+          src="https://dynamic.brandcrowd.com/template/preview/design/d2cf0bc2-f65c-45ff-9506-6e422277a120?v=4&designTemplateVersion=1&size=design-preview-standalone-1x"
           alt="Big Offer Banner"
           className="w-full h-auto object-cover rounded-md shadow"
         />
@@ -132,17 +138,24 @@ export default function Home() {
         <h2 className="text-3xl md:text-4xl text-center font-bold text-yellow-700 mb-8 tracking-wider">
           SHOP BY CATEGORY
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-items-center">
-          {CATEGORY_LIST.map((cat) => (
-            <div key={cat.name} className="bg-yellow-100 rounded-xl shadow-lg px-3 py-5 flex flex-col items-center hover:bg-pink-100 transition duration-200">
-              <img
-                src={cat.img}
-                alt={cat.name}
-                className="h-32 w-24 object-cover rounded-lg mb-3 border-2 border-yellow-300 shadow"
-              />
-              <div className="font-semibold text-gray-900 mb-1 text-center">{cat.name}</div>
-              <div className="text-pink-600 font-bold mb-1 text-center">{cat.offer}</div>
-              <button className="bg-pink-500 text-white px-3 py-[3px] rounded-full text-xs shadow hover:bg-yellow-400 hover:text-gray-900">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
+          {CATEGORY_LIST.map(cat => (
+            <div
+              key={cat.name}
+              className="bg-white border border-yellow-300 rounded-lg shadow-sm flex flex-col items-center p-3 transition-all duration-200 hover:shadow-md hover:border-pink-300 hover:-translate-y-1 min-w-[140px] max-w-[150px] mx-auto"
+              style={{ minHeight: 240 }}
+            >
+              <div className="w-full h-[120px] flex items-center justify-center mb-3">
+                <img
+                  src={cat.img}
+                  alt={cat.name}
+                  className="object-contain h-full w-full rounded-md bg-gray-50"
+                  style={{ maxHeight: 114, maxWidth: 110 }}
+                />
+              </div>
+              <div className="font-semibold text-gray-800 mb-1 text-center">{cat.name}</div>
+              <div className="text-pink-600 font-bold text-xs mb-2 text-center">{cat.offer}</div>
+              <button className="mt-auto bg-pink-500 text-white px-4 py-1 rounded-full text-xs font-semibold shadow-sm hover:bg-yellow-400 hover:text-gray-900 transition">
                 Shop Now
               </button>
             </div>

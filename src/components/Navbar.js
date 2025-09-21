@@ -120,7 +120,7 @@ export default function Navbar() {
             <span className="text-[13px] mt-1 font-medium group-hover:text-pink-600">Profile</span>
             <ProfileDropdown show={profileHovered} onHide={() => setProfileHovered(false)} isLoggedIn={isLoggedIn} />
           </div>
-          <Link to="/orders" className="group flex flex-col items-center hover:text-pink-600 transition">
+          <Link to="/wishlist" className="group flex flex-col items-center hover:text-pink-600 transition">
             <HeartIcon />
             <span className="text-[13px] mt-1 font-medium group-hover:text-pink-600">Wishlist</span>
           </Link>
