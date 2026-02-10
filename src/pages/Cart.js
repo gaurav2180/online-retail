@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { getProductById } from "../features/products/productAPI";
 
 export const Cart = () => {
-  const userId = "123"; // Use real user ID in production
+  const userId = "123"; 
   const [cartItems, setCartItems] = useState([]);
   const [productsInfo, setProductsInfo] = useState({});
   const [loading, setLoading] = useState(true);
@@ -44,7 +44,6 @@ export const Cart = () => {
     }
   };
 
-  // Calculate total:
   const cartTotal =
     cartItems.reduce((total, item) => {
       const prod = productsInfo[item.productId];
@@ -69,19 +68,16 @@ export const Cart = () => {
             const product = productsInfo[item.productId];
             if (!product) return null;
             return (
-              // Entire row is clickable except for the buttons
               <div
                 key={item.productId}
                 className="flex items-center border-b py-4 gap-4 relative cursor-pointer group hover:bg-pink-50 transition"
                 style={{ alignItems: "flex-start" }}
                 onClick={e => {
-                  // Don't trigger on button clicks, just for the row itself
                   if (e.target.tagName !== "BUTTON") {
                     navigate(`/product/${product.id}`);
                   }
                 }}
               >
-                {/* Image */}
                 <div className="w-24 h-24 flex-shrink-0">
                   <img
                     src={product.img || "https://via.placeholder.com/100x120?text=No+Image"}
@@ -89,7 +85,6 @@ export const Cart = () => {
                     className="w-full h-full object-cover rounded"
                   />
                 </div>
-                {/* Info */}
                 <div className="flex-1 ml-4">
                   <div className="font-semibold text-lg">{product.name}</div>
                   <div className="text-sm text-gray-700 mb-1">{product.category}</div>

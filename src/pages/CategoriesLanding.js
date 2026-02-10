@@ -26,7 +26,6 @@ export default function CategoriesLanding() {
     ...kids.map(cat => ({ ...cat, type: 'kids' })),
   ];
 
-  // Debug: Log categories to verify data
   console.log('Categories:', categories);
 
   const handleCategoryClick = (category) => {

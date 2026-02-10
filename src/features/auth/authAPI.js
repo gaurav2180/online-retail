@@ -1,6 +1,7 @@
 import axios from 'axios'
 // 13.236.60.42 -- user service
-const API_URL = "http://13.236.60.42:8000/api/users"
+// const API_URL = "http://13.236.60.42:8000/api/users"
+const API_URL = "http://localhost:8000/api/users"
 
 export async function register(data) {
   const res = await axios.post(`${API_URL}/register`, data)

@@ -25,6 +25,7 @@ import PlaceOrder from './pages/PlaceOrder';
 import OrderDetail from './pages/OrderDetail';
 import { WishlistProvider } from "./features/wishlist/WishlistContext";
 import WishlistPage from './pages/WishlistPage';
+import ProtectedAdminRoute from './components/ProtectedAdminRoute'
 
 function MainLayout() {
   return (
@@ -62,7 +63,11 @@ function App() {
         <Route path="/login" element={<AuthPage />} />
         <Route path="/register" element={<AuthPage />} />
         <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<Dashboard />} />
+        <Route path="/admin/dashboard" element={
+            <ProtectedAdminRoute>
+              <Dashboard />
+            </ProtectedAdminRoute>
+          } />
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
@@ -75,11 +80,7 @@ function App() {
           <Route path="/orders/:orderId" element={<OrderDetail />} />
           <Route path="/products/:category?/:subcategory?" element={<Products />} />
           <Route path="/place-order" element={<PlaceOrder />} /> 
-          <Route path="/admin/dashboard" element={
-            <ProtectedRoute>
-              <AdminDashboard />
-            </ProtectedRoute>
-          } />
+          
         </Route>
       </Routes>
     </BrowserRouter>
